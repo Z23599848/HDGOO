@@ -1,0 +1,51 @@
+\topic{Which measurements distinguish the shapes?}
+Let $r=|\mathbf x|$ be distance within the slice. Consider one trial with
+contact radius $a$, uniform load $P=3F/(4\pi a^3)$ and positive constant
+tension $\tau$. The tension has units $\mathrm{N\,m^{-2}}$ for a
+three-dimensional sheet. The static displacement $f$ has units of length.
+
+\begin{assumption}[Linear response and coupling]\label{a:model}
+For small slopes on an unbounded sheet, suppose
+\begin{equation}\label{eq:model}
+ -\tau\nabla^2 f=P\,\mathbf 1_{\{r<a\}},\qquad
+ f(\infty)=0,\qquad \mathbf g_3=\alpha\nabla f ,
+\end{equation}
+where $\mathbf 1$ is an indicator and $\alpha>0$ has units of acceleration.
+The last equality is an independent force law for a test body.
+\end{assumption}
+
+\begin{proposition}[Exterior degeneracy]\label{p:field}
+For the regular radial solution, two uniform spherical loads of equal
+total force produce the same acceleration outside both contact regions.
+\end{proposition}
+\begin{proof}
+Integrate \eqref{eq:model} over a ball of radius $r>0$. The divergence
+theorem gives $-4\pi\tau r^2 f'(r)=F\min\{(r/a)^3,1\}$. Hence
+\begin{equation}\label{eq:field}
+ g_r(r)=-\frac{\alpha F}{4\pi\tau}
+ \begin{cases}
+ r/a^3,&0\le r<a,\\
+ 1/r^2,&r\ge a .
+ \end{cases}
+\end{equation}
+The two expressions agree at $a$. The exterior term is independent of $a$.
+\end{proof}
+
+\key{A local test.}
+At the centre, symmetry gives zero acceleration in both trials. Nearby,
+the acceleration difference per unit separation has magnitude
+\begin{equation}
+ T(a)=|g'_r(0)|=\frac{\alpha P}{3\tau},\qquad
+ \frac{T(a_{\mathrm{c}})}{T(a_{\mathrm{s}})}=q.
+\end{equation}
+Two nearby probes inside both regions could therefore distinguish
+the prescribed load profiles. At $h=R/100$ and $k=1$ the predicted
+gradient ratio is about $2807$, even though the exterior ratio is one.
+
+\key{Range of validity.}
+The maximum slope is $F/(4\pi\tau a^2)$. At fixed nonzero $F$,
+shrinking $a$ eventually violates the small-slope condition. Extrapolating
+this model to infinite physical curvature at tangency is unjustified.
+Outside the load, substituting $F=Mg_4$ gives
+$\Geff=\alpha g_4/(4\pi\tau)$. The inverse-square law follows from
+the three-dimensional flux integral and the assumed coupling.

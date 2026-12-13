@@ -1,0 +1,6 @@
+name = "hdgoo"
+version = "0.1.0"
+defaultTargets = ["HDGOO"]
+
+[[lean_lib]]
+name = "HDGOO"

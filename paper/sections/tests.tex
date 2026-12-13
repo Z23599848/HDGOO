@@ -1,0 +1,55 @@
+\topic{What would make this a theory of gravity?}
+\key{Distinguish bending from gravity.}
+A static graph in flat ambient spacetime induces the line element
+\begin{equation}
+ \dd s^2=-c^2\dd t^2+
+ \sum_{i,j=1}^{3}(\delta_{ij}+\partial_i f\,\partial_j f)
+ \dd x^i\dd x^j .
+\end{equation}
+Its time coefficient is constant and the mixed time--space terms vanish.
+Thus $\Gamma^i_{tt}=0$, and a freely moving particle initially at rest
+has zero initial coordinate acceleration in this metric. Bending alone
+does not supply the coupling in Assumption~\ref{a:model}. A relativistic
+completion must explain how clocks, light and matter respond.
+
+\key{A possible falsification.}
+In a mechanical analogue, prescribe two spherical load profiles of equal
+force on the same linear medium. Measure radial slopes both inside and
+outside the larger region. An exterior difference under these conditions
+would contradict the model in Proposition~\ref{p:field}. Agreement would test
+the response law of the analogue only. A gravitational test still needs
+independent predictions for observable sources.
+
+\key{Open questions.}
+A contact theory must determine the supported load and orientation
+dependence at equilibrium. A dynamical theory must address energy
+conservation, causal propagation and the origin of $g_4$.
+Invisible sources, apparent transits and black holes remain speculative.
+This calculation establishes neither a dark matter model nor an event horizon.
+
+\subsection*{Formal verification scope}
+Lean checks discrete algebraic statements. For $k=1$ and
+$h/R=1/(n+1)$, choose grid units $R=n+1$, $h=1$. Equation~\eqref{eq:pressure}
+then gives $q^2=(2n+1)^3$. This sequence exceeds any natural bound.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean declaration in \code{HDGOO} & Checked statement\\
+\midrule
+\code{slice_factor}, \code{tangent}, \code{equator} & Integer slice identities\\
+\code{cone_smaller} & Unit slope, $0<h<R$ on a grid\\
+\code{sample_identity}, \code{exceeds}, \code{unbounded} & Sample polynomial and its growth\\
+\code{pressure_order} & Cross-multiplication for natural loads\\
+\bottomrule
+\end{tabular}
+\end{center}
+The continuum limit, field calculation and physical postulates lie outside
+these formal proofs.
+
+\begingroup\small
+\begin{thebibliography}{1}
+\bibitem{brane} R. Maartens and K. Koyama, Brane-World Gravity,
+\emph{Living Reviews in Relativity} \textbf{13}, 5 (2010).
+\href{https://doi.org/10.12942/lrr-2010-5}{doi:10.12942/lrr-2010-5}.
+\end{thebibliography}
+\endgroup
