@@ -1,0 +1,100 @@
+name: Verify HDGOO
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lean-proofs:
+    name: Lean 4 Proofs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          TOOLCHAIN="$(tr -d '[:space:]' < lean-toolchain)"
+          echo "Pinned Lean toolchain: ${TOOLCHAIN}"
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain "${TOOLCHAIN}"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lake" --version
+
+      - name: Build Lean 4 proofs
+        run: make proofs
+
+      - name: Verify zero sorry/admit/axiom tokens
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "scripts")
+          from verify_hdgoo_numerics import audit_lean_files
+          report = audit_lean_files(Path("."))
+          print("Audited:", ", ".join(report["files_audited"]))
+          print("Theorems:", ", ".join(report["theorems_found"]))
+          if not report["passed"]:
+              print("Violations:", report["violations"], file=sys.stderr)
+              print("Missing theorems:", report["missing_theorems"], file=sys.stderr)
+              raise SystemExit(1)
+          PY
+
+  paper:
+    name: LaTeX Paper
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install minimal TeX Live packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            make \
+            texlive-latex-base \
+            texlive-latex-recommended \
+            texlive-fonts-recommended \
+            texlive-pictures
+
+      - name: Build paper and check log
+        run: make paper
+
+      - name: Verify PDF artifact and log cleanliness
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s paper/HDGOO.pdf
+          if grep -E 'undefined references|Citation .* undefined|Overfull' paper/HDGOO.log; then
+            echo "LaTeX log contains forbidden warnings/errors" >&2
+            exit 1
+          fi
+          ls -lh paper/HDGOO.pdf
+
+  numerical-verification:
+    name: Numerical Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run independent numerical verifier
+        run: python scripts/verify_hdgoo_numerics.py
